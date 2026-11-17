@@ -1,31 +1,23 @@
 # wyoming-audio8-tts
 
-Wyoming Protocol server for **[Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air)** — a compact 0.6B zero-shot text-to-speech model.
+Wyoming Protocol server for **[Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air)** — a compact 0.6B zero-shot TTS model.
 
-Easy integration with **Home Assistant**.
+Designed for easy integration with **Home Assistant**.
+
+**Docker Hub:** [wereling1992/wyoming-audio8-tts](https://hub.docker.com/r/wereling1992/wyoming-audio8-tts)
 
 ## Features
 
-- Zero-shot voice cloning (just provide a reference `.wav`)
-- Optimized for **Cantonese (粵語)**
-- Pure CPU (no GPU required)
-- Wyoming Protocol compatible
+- Zero-shot voice cloning (just put a reference `.wav`)
+- Optimized for **Cantonese (yue)**
+- **CPU-only** — no GPU required
+- Wyoming Protocol compatible (works with Home Assistant out of the box)
 - Simple single-voice design
 - Automatic model download on first run
 
 ## Quick Start
 
-### 1. Prepare a reference voice (recommended)
-
-```bash
-mkdir -p voices
-# Put a clean 5–15 second Cantonese recording
-cp /path/to/your/sample.wav voices/reference.wav
-```
-
-### 2. Run with Docker
-
-**Option A – Pull from Docker Hub** (recommended)
+### Docker (recommended)
 
 ```bash
 docker run -d \
@@ -35,72 +27,50 @@ docker run -d \
   wereling1992/wyoming-audio8-tts:latest
 ```
 
-**Option B – Build locally**
+First start downloads the model (~2.5 GB) into the volume. Later starts reuse it.
+
+Put a clean Cantonese reference audio as `voices/reference.wav` (recommended 5–15 seconds).
+
+### Docker Compose
 
 ```bash
-git clone https://github.com/wereling1992/wyoming-audio8-tts.git
+git clone https://github.com/Wereling1992/wyoming-audio8-tts.git
 cd wyoming-audio8-tts
 docker compose up -d --build
 ```
 
-### 3. Add to Home Assistant
+### Add to Home Assistant
 
 1. Go to **Settings → Devices & Services → Add Integration**
 2. Search for **Wyoming Protocol**
 3. Enter:
    - Host: IP of the machine running the container
    - Port: `10200`
-4. In **Settings → Voice assistants**, select the `audio8` / `cantonese` voice
-
-## Docker Compose Example
-
-```yaml
-services:
-  wyoming-audio8:
-    image: wereling1992/wyoming-audio8-tts:latest
-    container_name: wyoming-audio8
-    restart: unless-stopped
-    ports:
-      - "10200:10200"
-    volumes:
-      - ./voices:/voices
-      - huggingface_cache:/root/.cache/huggingface
-    environment:
-      - LANGUAGE=yue
-      - VOICE_NAME=cantonese
-      - REFERENCE_AUDIO=/voices/reference.wav
-      - REFERENCE_TEXT=          # optional but recommended
-      - DEVICE=cpu
-
-volumes:
-  huggingface_cache:
-```
+4. In **Settings → Voice assistants**, select the audio8 / cantonese voice
 
 ## Environment Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MODEL_ID` | `Edge0/Audio8-TTS-Realistic-Air` | Hugging Face model ID |
-| `LANGUAGE` | `yue` | Language code (Cantonese) |
-| `VOICE_NAME` | `cantonese` | Voice name shown in Home Assistant |
-| `REFERENCE_AUDIO` | `/voices/reference.wav` | Path to reference audio inside container |
-| `REFERENCE_TEXT` | *(empty)* | Exact transcript of the reference audio (improves cloning quality) |
-| `DEVICE` | `cpu` | Fixed to CPU in this build |
-| `URI` | `tcp://0.0.0.0:10200` | Wyoming server listen address |
+| Variable        | Default               | Description                                          |
+|-----------------|-----------------------|------------------------------------------------------|
+| LANGUAGE        | yue                   | Language code                                        |
+| VOICE_NAME      | cantonese             | Voice name shown in HA                               |
+| REFERENCE_AUDIO | /voices/reference.wav | Path to reference audio                              |
+| REFERENCE_TEXT  | *(empty)*             | Exact transcript of the reference (improves quality) |
+| DEVICE          | cpu                   | Fixed to CPU                                         |
+| URI             | tcp://0.0.0.0:10200   | Wyoming server listen address                        |
 
-## Tips for better voice cloning
+## Notes
 
-- Use a clean 5–15 second recording
-- Single speaker, no background music/noise
-- Provide the exact transcript via `REFERENCE_TEXT`
-- Avoid heavy reverb or extreme emotion in the reference
+- This is a **CPU-only** build. Inference is relatively slow (several seconds per sentence depending on your CPU).
+- For better cloning quality, provide both a clean reference audio **and** its exact transcript via `REFERENCE_TEXT`.
+- Use a clean 5–15 second recording, single speaker, no background music/noise.
+
+## License
+
+- This project: Apache-2.0
+- Underlying model: Apache-2.0
 
 ## Credits
 
 - Model: [Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) by Edge0
 - Wyoming Protocol: [OHF-Voice/wyoming](https://github.com/OHF-Voice/wyoming)
-
-## License
-
-This project is licensed under the **Apache License 2.0**.  
-The underlying model is also released under Apache-2.0.
