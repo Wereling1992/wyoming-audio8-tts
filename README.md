@@ -1,5 +1,9 @@
 # wyoming-audio8-tts
 
+[![GitHub](https://img.shields.io/badge/GitHub-Wereling1992%2Fwyoming--audio8--tts-blue?logo=github)](https://github.com/Wereling1992/wyoming-audio8-tts)
+[![Docker Pulls](https://img.shields.io/docker/pulls/wereling1992/wyoming-audio8-tts)](https://hub.docker.com/r/wereling1992/wyoming-audio8-tts)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
 Wyoming Protocol server for **[Audio8-TTS-Realistic-Air](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air)** — a compact 0.6B zero-shot TTS model.
 
 Designed for easy integration with **Home Assistant**.
