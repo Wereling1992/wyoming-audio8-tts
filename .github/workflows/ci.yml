@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # CPU-only torch: the default Linux wheel drags in ~2 GB of CUDA libs.
+      # Pinned: (a) CPU-only index so CI never pulls ~3 GB of CUDA wheels,
+      # (b) 2.15.0 because 2.16 dropped torch.jit.script, which the model codec
+      # imports. Must stay in step with requirements.txt / Dockerfile.
+      - name: Install torch (CPU, pinned)
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchaudio==2.11.0
+
+      - name: Install project + dev tools
+        run: pip install -e ".[dev]" -r requirements.txt
+
+      - name: Lint
+        run: |
+          ruff format --check .
+          ruff check .
+
+      - name: Unit tests (no model download)
+        run: pytest -q -m "not slow"

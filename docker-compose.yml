@@ -11,8 +11,8 @@ services:
     volumes:
       # 放入你的粵語 reference.wav
       - ./voices:/voices
-      # 快取模型下載
-      - huggingface_cache:/root/.cache/huggingface
+      # 快取模型下載（uid 1000 嘅 HOME，見 Dockerfile）
+      - huggingface_cache:/home/app/.cache/huggingface
     environment:
       - MODEL_ID=Edge0/Audio8-TTS-Realistic-Air
       - LANGUAGE=yue
@@ -22,6 +22,8 @@ services:
       - REFERENCE_TEXT=
       - DEVICE=cpu
       - URI=tcp://0.0.0.0:10200
+      # 0 = 每次隨機；正整數 = 同 seed 出同一段音
+      - SEED=0
 
 volumes:
   huggingface_cache:

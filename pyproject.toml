@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wyoming-audio8-tts"
+version = "0.1.1"
+description = "Wyoming protocol TTS server for Audio8-TTS-Realistic-Air (CPU)"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2.5.0,<2.16",
+    "torchaudio>=2.5,<2.12",
+    "transformers>=4.57.0,<5",
+    "soundfile>=0.12",
+    "safetensors>=0.4",
+    "wyoming>=1.5.0",
+    "numpy",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.7"]
+
+[tool.setuptools]
+packages = ["wyoming_audio8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs the real model and reference audio"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Cantonese bench sentences are full of full-width punctuation on purpose.
+"scripts/*.py" = ["RUF001"]

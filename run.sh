@@ -14,4 +14,5 @@ exec python -m wyoming_audio8 \
   --reference-audio "${REFERENCE_AUDIO}" \
   --reference-text "${REFERENCE_TEXT}" \
   --device "${DEVICE}" \
+  --seed "${SEED:-0}" \
   "$@"

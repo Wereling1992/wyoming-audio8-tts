@@ -1,5 +1,5 @@
-torch>=2.5.0
-torchaudio>=2.5.0
+torch>=2.5.0,<2.16
+torchaudio>=2.5,<2.12
 transformers>=4.57.0,<5
 soundfile>=0.12
 safetensors>=0.4

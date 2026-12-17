@@ -60,3 +60,11 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+
+# collaboration docs (local only, same convention as sibling repos)
+PLAN.md
+STATUS.md
+REVIEW.md
+
+# benchmark raw data + generated audio
+bench_results/
