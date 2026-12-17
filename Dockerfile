@@ -15,6 +15,14 @@ COPY requirements.txt .
 # Pinned: torch 2.16 dropped torch.jit.script, which the model codec imports.
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchaudio==2.11.0 \
  && pip install -r requirements.txt \
+ && SP=/opt/venv/lib/python3.11/site-packages \
+ && rm -rf "$SP"/torch/test "$SP"/torch/include "$SP"/torch/share/cmake \
+           "$SP"/torch/lib/libjitbackend_test.so "$SP"/torch/lib/libtorchbind_test.so \
+           "$SP"/torch/lib/libshm_windows \
+ && find "$SP"/torch/bin -mindepth 1 ! -name torch_shm_manager -exec rm -rf {} + \
+ && find "$SP" -type d \( -name tests -o -name test \) -prune -exec rm -rf {} + \
+ && rm -rf "$SP"/pip "$SP"/pip-*.dist-info "$SP"/setuptools "$SP"/setuptools-*.dist-info \
+           "$SP"/pkg_resources "$SP"/_distutils_hack "$SP"/distutils-precedence.pth \
  && find /opt/venv -name '__pycache__' -type d -prune -exec rm -rf {} + \
  && find /opt/venv -name '*.pyc' -delete
 
