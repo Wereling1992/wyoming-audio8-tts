@@ -10,6 +10,8 @@ Designed for easy integration with **Home Assistant**.
 
 **Docker Hub:** [wereling1992/wyoming-audio8-tts](https://hub.docker.com/r/wereling1992/wyoming-audio8-tts)
 
+Documentation is also available in [繁體中文](README.zh-HK.md).
+
 ## Features
 
 - Zero-shot voice cloning (put a clean reference `.wav` and set `REFERENCE_TEXT` to its exact transcript)
